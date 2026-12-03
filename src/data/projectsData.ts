@@ -102,7 +102,7 @@ export const projectsData: ProjectDetail[] = [
     location: 'Jaú, SP',
     category: 'Residencial',
     description: 'Espaços exclusivos pensados para você. Ambientes entregues equipados e decorados, com lazer completo.',
-    longDescription: 'O Esplanada Jaú é um empreendimento residencial da incorporadora RB2, localizado na Rua Honório Meschieri, esquina com a Rua Sálvio Pacheco de Almeida Prado, no Jardim Olímpia, em Jaú/SP — perto de tudo o que você precisa para uma vida mais prática. Com plantas inteligentes nas opções Studio, 2 Dormitórios e Suíte, os apartamentos têm ambientes amplos e integrados entre sala, cozinha e sala de jantar. Todas as áreas comuns serão entregues equipadas e decoradas, com lazer completo: coworking, academia, minimercado, churrasqueira, salão de festas, piscina adulto e infantil, quadra de esportes, playground, espaço pet e games.',
+    longDescription: 'O Esplanada Jaú é um empreendimento residencial localizado na Rua Honório Meschieri, esquina com a Rua Sálvio Pacheco de Almeida Prado, no Jardim Olímpia, em Jaú/SP — perto de tudo o que você precisa para uma vida mais prática. Com plantas inteligentes nas opções Studio, 2 Dormitórios e Suíte, os apartamentos têm ambientes amplos e integrados entre sala, cozinha e sala de jantar. Todas as áreas comuns serão entregues equipadas e decoradas, com lazer completo: coworking, academia, minimercado, churrasqueira, salão de festas, piscina adulto e infantil, quadra de esportes, playground, espaço pet e games.',
     mainImage: '/RB2_Esplanada_Fachada_R02.jpg?v=1',
     gallery: [
       '/RB2_Esplanada_Fachada_R02.jpg?v=1',
@@ -166,7 +166,6 @@ export const projectsData: ProjectDetail[] = [
       { label: 'Tipos', value: 'Studio, 2 Dorms e Suíte' },
       { label: 'Vagas', value: '1' },
       { label: 'Lazer', value: 'Completo' },
-      { label: 'Incorporação', value: 'RB2' },
       { label: 'Entrega', value: '2027' }
     ],
     website: 'https://www.esplanadajau.com.br',
