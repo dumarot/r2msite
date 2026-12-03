@@ -150,14 +150,14 @@ export default function FeaturedProjects() {
             )}
           </div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/55 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/70 via-slate-950/25 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-slate-950/60 to-transparent" />
       </div>
 
       {/* Conteúdo */}
       <div className="relative z-10 h-full flex items-center">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pb-16">
-          <div key={currentSlide} className="max-w-2xl lg:max-w-3xl">
+          <div key={currentSlide} className="max-w-2xl lg:max-w-3xl [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
             {campanha ? (
               <div className="r2m-fadeup mb-5" style={{ animationDelay: '100ms' }}>
                 <div className="flex items-center gap-2 mb-3 xl:hidden">
