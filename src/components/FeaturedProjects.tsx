@@ -46,7 +46,7 @@ const featuredProjects = [
   }
 ];
 
-const SLIDE_DURATION = 6000;
+const SLIDE_DURATION = 5000;
 
 export default function FeaturedProjects() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -81,7 +81,6 @@ export default function FeaturedProjects() {
   };
 
   const currentProject = featuredProjects[currentSlide];
-  const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
     <section
@@ -96,10 +95,9 @@ export default function FeaturedProjects() {
       <style>{`
         @keyframes r2m-kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
         @keyframes r2m-fadeup { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes r2m-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
         .r2m-fadeup { opacity: 0; animation: r2m-fadeup .8s cubic-bezier(.2,.7,.2,1) forwards; }
         @media (prefers-reduced-motion: reduce) {
-          .r2m-kb, .r2m-fadeup, .r2m-bar { animation: none !important; opacity: 1 !important; }
+          .r2m-kb, .r2m-fadeup { animation: none !important; opacity: 1 !important; }
         }
       `}</style>
 
@@ -128,7 +126,7 @@ export default function FeaturedProjects() {
 
       {/* Conteúdo */}
       <div className="relative z-10 h-full flex items-center">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pb-28 md:pb-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pb-16">
           <div key={currentSlide} className="max-w-2xl">
             <div className="r2m-fadeup flex items-center gap-3 mb-6" style={{ animationDelay: '100ms' }}>
               <span className="h-px w-10 bg-emerald-400" />
@@ -195,63 +193,37 @@ export default function FeaturedProjects() {
         </div>
       </div>
 
-      {/* Navegação inferior */}
       {total > 1 && (
-        <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-slate-950/40 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex items-stretch">
-            <div className="flex-1 grid" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
-              {featuredProjects.map((project, index) => {
-                const active = index === currentSlide;
-                return (
-                  <button
-                    key={project.id}
-                    onClick={() => goToSlide(index)}
-                    className="relative text-left py-4 md:py-5 pr-4 group"
-                    aria-label={`Ver ${project.name}`}
-                    aria-current={active}
-                  >
-                    <span className="absolute top-0 left-0 right-4 h-0.5 bg-white/15 overflow-hidden">
-                      {active && (
-                        <span
-                          key={`bar-${currentSlide}`}
-                          className="r2m-bar block h-full w-full bg-emerald-400 origin-left"
-                          style={{
-                            animation: `r2m-progress ${SLIDE_DURATION}ms linear forwards`,
-                            animationPlayState: isPaused ? 'paused' : 'running',
-                          }}
-                        />
-                      )}
-                    </span>
-                    <span className={`block text-xs font-mono mb-1 transition-colors ${active ? 'text-emerald-300' : 'text-white/40'}`}>
-                      {pad(index + 1)}
-                    </span>
-                    <span className={`block text-sm md:text-base font-semibold truncate transition-colors ${active ? 'text-white' : 'text-white/50 group-hover:text-white/80'}`}>
-                      {project.name}
-                    </span>
-                    <span className="hidden md:block text-xs text-white/40 truncate">{project.location}</span>
-                  </button>
-                );
-              })}
-            </div>
+        <>
+          <button
+            onClick={prevSlide}
+            className="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white p-3 rounded-full transition-all duration-300 border border-white/20"
+            aria-label="Anterior"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          <button
+            onClick={nextSlide}
+            className="hidden md:block absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white p-3 rounded-full transition-all duration-300 border border-white/20"
+            aria-label="Próximo"
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
 
-            <div className="hidden md:flex items-center gap-2 pl-6">
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex space-x-3">
+            {featuredProjects.map((project, index) => (
               <button
-                onClick={prevSlide}
-                className="h-11 w-11 flex items-center justify-center rounded-full border border-white/25 text-white hover:bg-white hover:text-slate-900 transition-all"
-                aria-label="Anterior"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                onClick={nextSlide}
-                className="h-11 w-11 flex items-center justify-center rounded-full border border-white/25 text-white hover:bg-white hover:text-slate-900 transition-all"
-                aria-label="Próximo"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </div>
+                key={project.id}
+                onClick={() => goToSlide(index)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  index === currentSlide ? 'w-12 bg-emerald-500' : 'w-2 bg-white/50 hover:bg-white/75'
+                }`}
+                aria-label={`Ver ${project.name}`}
+                aria-current={index === currentSlide}
+              />
+            ))}
           </div>
-        </div>
+        </>
       )}
     </section>
   );
