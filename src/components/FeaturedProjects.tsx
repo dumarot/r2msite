@@ -5,7 +5,22 @@ import VistasLogo from './VistasLogo';
 import CicloLogo from './CicloLogo';
 import { campanhaDo } from '../data/campanhas';
 
-const featuredProjects = [
+interface FeaturedProject {
+  id: number;
+  name: string;
+  location: string;
+  status: string;
+  description: string;
+  image: string;
+  video?: string;
+  videoPoster?: string;
+  slug?: string;
+  website?: string;
+  logo?: string;
+  highlights: string[];
+}
+
+const featuredProjects: FeaturedProject[] = [
   {
     id: 1,
     name: 'Esplanada Jaú',
@@ -13,6 +28,8 @@ const featuredProjects = [
     status: 'Em Obras',
     description: 'Espaços exclusivos pensados para você. Ambientes entregues equipados e decorados, com lazer completo.',
     image: '/RB2_Esplanada_Fachada_R02.jpg?v=1',
+    video: '/videos/esplanada-obras.mp4',
+    videoPoster: '/videos/esplanada-obras-poster.jpg',
     slug: 'esplanada-jau',
     website: 'https://www.esplanadajau.com.br',
     logo: '/logos/esplanada.webp',
@@ -110,13 +127,27 @@ export default function FeaturedProjects() {
             }`}
             aria-hidden={index !== currentSlide}
           >
-            <img
-              key={index === currentSlide ? `kb-${currentSlide}` : `still-${index}`}
-              src={project.image}
-              alt={`${project.name} - ${project.description}`}
-              className="r2m-kb w-full h-full object-cover object-center"
-              style={index === currentSlide ? { animation: `r2m-kenburns ${SLIDE_DURATION + 1500}ms ease-out forwards` } : undefined}
-            />
+            {project.video ? (
+              <video
+                src={project.video}
+                poster={project.videoPoster ?? project.image}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label={`${project.name} - vídeo das obras`}
+                className="w-full h-full object-cover object-center"
+              />
+            ) : (
+              <img
+                key={index === currentSlide ? `kb-${currentSlide}` : `still-${index}`}
+                src={project.image}
+                alt={`${project.name} - ${project.description}`}
+                className="r2m-kb w-full h-full object-cover object-center"
+                style={index === currentSlide ? { animation: `r2m-kenburns ${SLIDE_DURATION + 1500}ms ease-out forwards` } : undefined}
+              />
+            )}
           </div>
         ))}
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/55 to-transparent" />
