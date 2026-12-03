@@ -25,18 +25,15 @@ export interface ProjectDetail {
 }
 
 export const projectsData: ProjectDetail[] = [
-  // TEMPORARIAMENTE REMOVIDO - Vistas Joanópolis
-  // Para reativar, descomentar o bloco abaixo
-  /*
   {
     id: 2,
     slug: 'vistas-joanopolis',
     name: 'Vistas Joanópolis',
-    status: 'Lançamento',
+    status: 'Breve Lançamento',
     location: 'Joanópolis, SP',
     category: 'Condomínio de Lotes',
-    description: 'Lotes de 1.000 a 3.000 m² em harmonia com a natureza',
-    longDescription: 'Vistas Joanópolis é um empreendimento exclusivo que oferece lotes de 1.000 a 3.000 m² em uma localização privilegiada às margens da represa. Um endereço para respirar, onde você encontra harmonia com a natureza, tranquilidade e qualidade de vida. O projeto conta com infraestrutura completa incluindo clube náutico, heliponto, spa & wellness, beach tennis, marina privativa e segurança 24h.',
+    description: 'Condomínio de lotes de alto padrão à beira da represa Jaguari, com lotes de 1.000 a 3.000 m².',
+    longDescription: 'O Vistas Joanópolis é um condomínio de lotes de alto padrão às margens da represa Jaguari, em Joanópolis/SP, com lotes de 1.000 a 3.000 m². Localizado no canal principal da represa, a cerca de 1 hora de São Paulo e de Campinas e 50 minutos de São José dos Campos, o projeto reúne clube náutico com marina e píer flutuante, quadras de tênis e beach tennis com experiências esportivas assinadas por Cauã Reymond, espaço wellness com academia, spa e sauna, espaço gourmet, quiosques, fireplace à beira d\'água, área kids, sala de jogos, heliponto e portaria com monitoramento 24h. O paisagismo é assinado por Alexandre Furcolin.',
     mainImage: 'https://static.wixstatic.com/media/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,usm_0.66_1.00_0.01/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg',
     gallery: [
       'https://static.wixstatic.com/media/028729_f9ca1aedf9b2413fbe49116cc2624bc4~mv2.jpg/v1/fill/w_1920,h_1080,al_c,q_90,usm_0.66_1.00_0.01/028729_f9ca1aedf9b2413fbe49116cc2624bc4~mv2.jpg',
@@ -57,39 +54,46 @@ export const projectsData: ProjectDetail[] = [
     ],
     features: [
       'Clube Náutico',
+      'Marina e Píer Flutuante',
       'Heliponto',
-      'Spa & Wellness',
-      'Beach Tennis',
-      'Marina Privativa',
-      'Segurança 24h',
-      'Infraestrutura Completa',
-      'Portaria',
-      'Paisagismo'
+      'Tênis e Beach Tennis',
+      'Academia',
+      'Spa e Sauna',
+      'Espaço Gourmet',
+      'Quiosques',
+      'Fireplace',
+      'Área Kids',
+      'Sala de Jogos',
+      'Portaria 24h',
+      'Paisagismo Alexandre Furcolin'
     ],
     highlights: [
       {
-        title: 'Localização à Beira da Represa',
-        description: 'Lotes com vista privilegiada para a represa de Joanópolis'
+        title: 'À Beira da Represa Jaguari',
+        description: 'No canal principal da represa, sem depender do nível da água'
       },
       {
-        title: 'Infraestrutura de Resort',
-        description: 'Clube náutico, spa, heliponto e marina privativa'
+        title: 'Clube Náutico',
+        description: 'Marina e píer flutuante exclusivos, com vagas para barcos e jet skis'
       },
       {
-        title: 'Lotes Exclusivos',
-        description: 'Terrenos de 1.000 a 3.000 m² para construir a casa dos seus sonhos'
+        title: 'Esporte e Bem-estar',
+        description: 'Tênis e beach tennis assinados por Cauã Reymond, academia, spa e sauna'
+      },
+      {
+        title: 'Perto de Tudo',
+        description: 'Cerca de 1 hora de São Paulo e de Campinas, com heliponto no projeto'
       }
     ],
     specifications: [
       { label: 'Tamanho dos Lotes', value: '1.000 a 3.000 m²' },
-      { label: 'Infraestrutura', value: 'Completa' },
-      { label: 'Localização', value: 'Beira da Represa' },
-      { label: 'Segurança', value: '24 horas' }
+      { label: 'Localização', value: 'Represa Jaguari' },
+      { label: 'Segurança', value: 'Portaria 24h' },
+      { label: 'Status', value: 'Breve Lançamento' }
     ],
     website: 'https://www.vistasjoanopolis.com.br',
     logo: 'https://static.wixstatic.com/media/028729_2f550e2e9af64330a8d26a15e4c57c78~mv2.png'
   },
-  */
   {
     id: 1,
     slug: 'esplanada-jau',
@@ -97,8 +101,8 @@ export const projectsData: ProjectDetail[] = [
     status: 'Em Obras',
     location: 'Jaú, SP',
     category: 'Residencial',
-    description: 'Espaços exclusivos pensados para você. Ambientes integrados com lazer completo.',
-    longDescription: 'O Esplanada Jaú é um empreendimento residencial que oferece espaços exclusivos pensados para você e sua família. Com ambientes amplos e integrados, o projeto conta com área de lazer completa, incluindo coworking, academia, piscina, churrasqueira, quadra de esportes e elevador. Um empreendimento moderno que proporciona conforto, segurança e qualidade de vida.',
+    description: 'Espaços exclusivos pensados para você. Ambientes entregues equipados e decorados, com lazer completo.',
+    longDescription: 'O Esplanada Jaú é um empreendimento residencial localizado na Rua Honório Meschieri, esquina com a Rua Sálvio Pacheco de Almeida Prado, no Jardim Olímpia, em Jaú/SP — perto de tudo o que você precisa para uma vida mais prática. Com plantas inteligentes nas opções Studio, 2 Dormitórios e Suíte, os apartamentos têm ambientes amplos e integrados entre sala, cozinha e sala de jantar. Todas as áreas comuns serão entregues equipadas e decoradas, com lazer completo: coworking, academia, minimercado, churrasqueira, salão de festas, piscina, quadra de esportes, playground, espaço pet e games.',
     mainImage: '/RB2_Esplanada_Fachada_R02.jpg?v=1',
     gallery: [
       '/RB2_Esplanada_Fachada_R02.jpg?v=1',
@@ -128,37 +132,38 @@ export const projectsData: ProjectDetail[] = [
     features: [
       'Coworking',
       'Academia',
-      'Piscina',
-      'Churrasqueira',
-      'Quadra de Esportes',
-      'Elevador',
-      'Salão de Festas',
-      'Playground',
-      'Espaço Gourmet',
       'Minimercado',
+      'Churrasqueira',
+      'Salão de Festas',
+      'Piscina',
+      'Quadra de Esportes',
+      'Playground',
+      'Espaço Pet',
       'Games',
-      'Espaço Pet'
+      'Elevador',
+      'Minha Casa Minha Vida Premium',
+      'Casa Paulista'
     ],
     highlights: [
       {
-        title: 'Localização Privilegiada',
-        description: 'Próximo a toda infraestrutura da cidade de Jaú'
+        title: 'Entregue Equipado e Decorado',
+        description: 'Todos os ambientes de lazer serão entregues equipados e decorados'
       },
       {
         title: 'Lazer Completo',
-        description: 'Área de lazer com piscina, churrasqueira e espaço gourmet'
-      },
-      {
-        title: 'Ambientes Bem Planejados',
-        description: 'Apartamentos com ambientes bem planejados'
+        description: 'Piscina, academia, coworking, salão de festas, churrasqueira e mais'
       },
       {
         title: 'Plantas Inteligentes',
-        description: 'Studio, 2 dorms com suíte e 2 dorms com ambientes projetados para facilitar o seu dia'
+        description: 'Studio, 2 Dormitórios e Suíte, com ambientes projetados para facilitar o seu dia a dia'
+      },
+      {
+        title: 'Localização Prática',
+        description: 'Jardim Olímpia, em Jaú/SP — perto de tudo o que você precisa no dia a dia'
       }
     ],
     specifications: [
-      { label: 'Tipos', value: 'Studio, 2 Dorms, 2 Dorms com Suíte' },
+      { label: 'Tipos', value: 'Studio, 2 Dorms e Suíte' },
       { label: 'Vagas', value: '1' },
       { label: 'Lazer', value: 'Completo' },
       { label: 'Entrega', value: '2027' }
