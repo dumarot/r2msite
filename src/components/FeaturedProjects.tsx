@@ -22,7 +22,7 @@ const featuredProjects = [
     id: 2,
     name: 'Vistas Joanópolis',
     location: 'Joanópolis, SP',
-    status: 'Lançamento 2027',
+    status: 'Breve Lançamento',
     description: 'Um endereço para respirar. Lotes de 1.000 a 3.000 m² à beira da represa Jaguari.',
     image: 'https://static.wixstatic.com/media/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,usm_0.66_1.00_0.01/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg',
     slug: 'vistas-joanopolis',

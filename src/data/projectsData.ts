@@ -29,7 +29,7 @@ export const projectsData: ProjectDetail[] = [
     id: 2,
     slug: 'vistas-joanopolis',
     name: 'Vistas Joanópolis',
-    status: 'Lançamento 2027',
+    status: 'Breve Lançamento',
     location: 'Joanópolis, SP',
     category: 'Condomínio de Lotes',
     description: 'Condomínio de lotes de alto padrão à beira da represa Jaguari, com lotes de 1.000 a 3.000 m².',

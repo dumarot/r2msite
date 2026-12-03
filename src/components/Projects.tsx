@@ -7,7 +7,7 @@ const projects = [
   {
     id: 2,
     name: 'Vistas Joanópolis',
-    status: 'Lançamento 2027',
+    status: 'Breve Lançamento',
     location: 'Joanópolis, SP',
     image: 'https://static.wixstatic.com/media/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,usm_0.66_1.00_0.01/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg',
     category: 'Condomínio de Lotes',
@@ -102,7 +102,7 @@ export default function Projects() {
 
   const filteredProjects = filter === 'Todos'
     ? projects
-    : projects.filter(p => p.status.startsWith(filter));
+    : projects.filter(p => p.status.includes(filter));
 
   const displayedProjects = showAll ? filteredProjects : filteredProjects.slice(0, 9);
 
@@ -151,13 +151,13 @@ export default function Projects() {
                   />
                   <div className="absolute top-4 right-4">
                     <span className={`px-4 py-2 rounded-full text-sm font-semibold flex items-center space-x-1 ${
-                      project.status.startsWith('Lançamento')
+                      project.status.includes('Lançamento')
                         ? 'bg-blue-500 text-white'
                         : project.status === 'Em Obras'
                         ? 'bg-amber-500 text-white'
                         : 'bg-emerald-500 text-white'
                     }`}>
-                      {project.status.startsWith('Lançamento') ? (
+                      {project.status.includes('Lançamento') ? (
                         <Clock className="h-4 w-4" />
                       ) : project.status === 'Em Obras' ? (
                         <Clock className="h-4 w-4" />
