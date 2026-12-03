@@ -7,18 +7,6 @@ import { campanhaDo } from '../data/campanhas';
 
 const featuredProjects = [
   {
-    id: 2,
-    name: 'Vistas Joanópolis',
-    location: 'Joanópolis, SP',
-    status: 'Lançamento 2027',
-    description: 'Um endereço para respirar. Lotes de 1.000 a 3.000 m² à beira da represa Jaguari.',
-    image: 'https://static.wixstatic.com/media/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,usm_0.66_1.00_0.01/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg',
-    slug: 'vistas-joanopolis',
-    website: 'https://www.vistasjoanopolis.com.br',
-    logo: 'https://static.wixstatic.com/media/028729_2f550e2e9af64330a8d26a15e4c57c78~mv2.png',
-    highlights: ['Clube Náutico', 'Heliponto', 'Spa e Wellness', 'Beach Tennis']
-  },
-  {
     id: 1,
     name: 'Esplanada Jaú',
     location: 'Jaú, SP',
@@ -29,6 +17,18 @@ const featuredProjects = [
     website: 'https://www.esplanadajau.com.br',
     logo: '/logos/esplanada.webp',
     highlights: ['Coworking', 'Academia', 'Piscina Adulto e Infantil', 'Minimercado', 'Salão de Festas', 'Espaço Pet']
+  },
+  {
+    id: 2,
+    name: 'Vistas Joanópolis',
+    location: 'Joanópolis, SP',
+    status: 'Lançamento 2027',
+    description: 'Um endereço para respirar. Lotes de 1.000 a 3.000 m² à beira da represa Jaguari.',
+    image: 'https://static.wixstatic.com/media/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,usm_0.66_1.00_0.01/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg',
+    slug: 'vistas-joanopolis',
+    website: 'https://www.vistasjoanopolis.com.br',
+    logo: 'https://static.wixstatic.com/media/028729_2f550e2e9af64330a8d26a15e4c57c78~mv2.png',
+    highlights: ['Clube Náutico', 'Heliponto', 'Spa e Wellness', 'Beach Tennis']
   },
   {
     id: 3,
@@ -126,7 +126,7 @@ export default function FeaturedProjects() {
       {/* Conteúdo */}
       <div className="relative z-10 h-full flex items-center">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pb-16">
-          <div key={currentSlide} className="max-w-2xl">
+          <div key={currentSlide} className="max-w-2xl lg:max-w-3xl">
             {campanha ? (
               <div className="r2m-fadeup flex flex-wrap items-center gap-3 mb-6" style={{ animationDelay: '100ms' }}>
                 <span className="rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-4 py-1.5 text-xs md:text-sm font-extrabold uppercase tracking-widest text-slate-950 shadow-lg shadow-orange-900/40">
@@ -164,7 +164,7 @@ export default function FeaturedProjects() {
               <span className="text-sm md:text-base tracking-wide">{currentProject.location}</span>
             </div>
 
-            <p className="r2m-fadeup text-lg md:text-2xl text-white/90 font-light leading-relaxed mb-7" style={{ animationDelay: '380ms' }}>
+            <p className={`r2m-fadeup text-lg md:text-2xl text-white/90 font-light leading-relaxed mb-7 ${campanha ? 'hidden sm:block' : ''}`} style={{ animationDelay: '380ms' }}>
               {currentProject.description}
             </p>
 
@@ -188,13 +188,13 @@ export default function FeaturedProjects() {
             </ul>
             )}
 
-            <div className="r2m-fadeup flex flex-wrap gap-3" style={{ animationDelay: '540ms' }}>
+            <div className="r2m-fadeup flex flex-wrap gap-2 md:gap-3" style={{ animationDelay: '540ms' }}>
               {campanha && (
                 <a
                   href={campanha.ctaLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-400 hover:brightness-110 text-slate-950 px-7 py-3.5 rounded-full font-bold transition-all duration-300 shadow-lg shadow-orange-900/40"
+                  className="group inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-400 hover:brightness-110 text-slate-950 px-5 md:px-6 py-3 rounded-full text-sm md:text-base font-bold transition-all duration-300 shadow-lg shadow-orange-900/40"
                 >
                   <span>{campanha.ctaTexto}</span>
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
@@ -203,7 +203,7 @@ export default function FeaturedProjects() {
               {currentProject.slug && (
                 <Link
                   to={`/projeto/${currentProject.slug}`}
-                  className={`group inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold transition-all duration-300 ${
+                  className={`group inline-flex items-center gap-2 px-5 md:px-6 py-3 rounded-full text-sm md:text-base font-semibold transition-all duration-300 ${
                     campanha
                       ? 'border border-white/40 hover:border-white hover:bg-white/10 text-white'
                       : 'bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg shadow-emerald-900/30'
@@ -213,12 +213,12 @@ export default function FeaturedProjects() {
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               )}
-              {currentProject.website && !campanha && (
+              {currentProject.website && (
                 <a
                   href={currentProject.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/40 hover:border-white hover:bg-white/10 text-white px-7 py-3.5 rounded-full font-semibold transition-all duration-300"
+                  className="inline-flex items-center gap-2 border border-white/40 hover:border-white hover:bg-white/10 text-white px-5 md:px-6 py-3 rounded-full text-sm md:text-base font-semibold transition-all duration-300"
                 >
                   <span>Site oficial</span>
                   <ExternalLink className="h-4 w-4" />
@@ -249,14 +249,14 @@ export default function FeaturedProjects() {
         <>
           <button
             onClick={prevSlide}
-            className="hidden md:block absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white p-3 rounded-full transition-all duration-300 border border-white/20"
+            className="hidden min-[1400px]:block absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white p-3 rounded-full transition-all duration-300 border border-white/20"
             aria-label="Anterior"
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
           <button
             onClick={nextSlide}
-            className="hidden md:block absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white p-3 rounded-full transition-all duration-300 border border-white/20"
+            className="hidden min-[1400px]:block absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white p-3 rounded-full transition-all duration-300 border border-white/20"
             aria-label="Próximo"
           >
             <ChevronRight className="h-6 w-6" />
