@@ -4,19 +4,15 @@ import { MapPin, Clock, CheckCircle } from 'lucide-react';
 import { projectsData } from '../data/projectsData';
 
 const projects = [
-  // TEMPORARIAMENTE REMOVIDO - Vistas Joanópolis
-  // Para reativar, descomentar o bloco abaixo
-  /*
   {
     id: 2,
     name: 'Vistas Joanópolis',
-    status: 'Lançamento',
+    status: 'Lançamento 2027',
     location: 'Joanópolis, SP',
     image: 'https://static.wixstatic.com/media/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,usm_0.66_1.00_0.01/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg',
     category: 'Condomínio de Lotes',
-    description: 'Lotes de 1.000 a 3.000 m² em harmonia com a natureza'
+    description: 'Lotes de 1.000 a 3.000 m² à beira da represa Jaguari'
   },
-  */
   {
     id: 1,
     name: 'Esplanada Jaú',
@@ -106,7 +102,7 @@ export default function Projects() {
 
   const filteredProjects = filter === 'Todos'
     ? projects
-    : projects.filter(p => p.status === filter);
+    : projects.filter(p => p.status.startsWith(filter));
 
   const displayedProjects = showAll ? filteredProjects : filteredProjects.slice(0, 9);
 
@@ -155,13 +151,13 @@ export default function Projects() {
                   />
                   <div className="absolute top-4 right-4">
                     <span className={`px-4 py-2 rounded-full text-sm font-semibold flex items-center space-x-1 ${
-                      project.status === 'Lançamento'
+                      project.status.startsWith('Lançamento')
                         ? 'bg-blue-500 text-white'
                         : project.status === 'Em Obras'
                         ? 'bg-amber-500 text-white'
                         : 'bg-emerald-500 text-white'
                     }`}>
-                      {project.status === 'Lançamento' ? (
+                      {project.status.startsWith('Lançamento') ? (
                         <Clock className="h-4 w-4" />
                       ) : project.status === 'Em Obras' ? (
                         <Clock className="h-4 w-4" />
