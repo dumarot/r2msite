@@ -102,7 +102,7 @@ export const projectsData: ProjectDetail[] = [
     location: 'Jaú, SP',
     category: 'Residencial',
     description: 'Espaços exclusivos pensados para você. Ambientes entregues equipados e decorados, com lazer completo.',
-    longDescription: 'O Esplanada Jaú é um empreendimento residencial localizado na Rua Honório Meschieri, esquina com a Rua Sálvio Pacheco de Almeida Prado, no Jardim Olímpia, em Jaú/SP — perto de tudo o que você precisa para uma vida mais prática. Com plantas inteligentes nas opções Studio, 2 Dormitórios e Suíte, os apartamentos têm ambientes amplos e integrados entre sala, cozinha e sala de jantar. Todas as áreas comuns serão entregues equipadas e decoradas, com lazer completo: coworking, academia, minimercado, churrasqueira, salão de festas, piscina adulto e infantil, quadra de esportes, playground, espaço pet e games.',
+    longDescription: 'O Esplanada Jaú é um empreendimento residencial localizado na Rua Honório Meschieri, esquina com a Rua Sálvio Pacheco de Almeida Prado, no Jardim Olímpia, em Jaú/SP — perto de tudo o que você precisa para uma vida mais prática. Com plantas inteligentes nas opções Studio, 2 Dormitórios e Suíte, os apartamentos têm ambientes amplos e integrados entre sala, cozinha e sala de jantar. Todas as áreas comuns serão entregues equipadas e decoradas, com lazer completo: coworking, academia, minimercado, churrasqueira, salão de festas, piscina, quadra de esportes, playground, espaço pet e games.',
     mainImage: '/RB2_Esplanada_Fachada_R02.jpg?v=1',
     gallery: [
       '/RB2_Esplanada_Fachada_R02.jpg?v=1',
@@ -135,7 +135,7 @@ export const projectsData: ProjectDetail[] = [
       'Minimercado',
       'Churrasqueira',
       'Salão de Festas',
-      'Piscina Adulto e Infantil',
+      'Piscina',
       'Quadra de Esportes',
       'Playground',
       'Espaço Pet',
@@ -151,7 +151,7 @@ export const projectsData: ProjectDetail[] = [
       },
       {
         title: 'Lazer Completo',
-        description: 'Piscina adulto e infantil, academia, coworking, salão de festas, churrasqueira e mais'
+        description: 'Piscina, academia, coworking, salão de festas, churrasqueira e mais'
       },
       {
         title: 'Plantas Inteligentes',

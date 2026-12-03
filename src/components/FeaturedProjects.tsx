@@ -16,7 +16,7 @@ const featuredProjects = [
     slug: 'esplanada-jau',
     website: 'https://www.esplanadajau.com.br',
     logo: '/logos/esplanada.webp',
-    highlights: ['Coworking', 'Academia', 'Piscina Adulto e Infantil', 'Minimercado', 'Salão de Festas', 'Espaço Pet']
+    highlights: ['Coworking', 'Academia', 'Piscina', 'Minimercado', 'Salão de Festas', 'Espaço Pet']
   },
   {
     id: 2,
