@@ -97,8 +97,8 @@ export const projectsData: ProjectDetail[] = [
     status: 'Em Obras',
     location: 'Jaú, SP',
     category: 'Residencial',
-    description: 'Espaços exclusivos pensados para você. Ambientes integrados com lazer completo.',
-    longDescription: 'O Esplanada Jaú é um empreendimento residencial que oferece espaços exclusivos pensados para você e sua família. Com ambientes amplos e integrados, o projeto conta com área de lazer completa, incluindo coworking, academia, piscina, churrasqueira, quadra de esportes e elevador. Um empreendimento moderno que proporciona conforto, segurança e qualidade de vida.',
+    description: 'Espaços exclusivos pensados para você. Ambientes entregues equipados e decorados, com lazer completo.',
+    longDescription: 'O Esplanada Jaú é um empreendimento residencial da incorporadora RB2, localizado na Rua Honório Meschieri, esquina com a Rua Sálvio Pacheco de Almeida Prado, no Jardim Olímpia, em Jaú/SP — perto de tudo o que você precisa para uma vida mais prática. Com plantas inteligentes nas opções Studio, 2 Dormitórios e Suíte, os apartamentos têm ambientes amplos e integrados entre sala, cozinha e sala de jantar. Todas as áreas comuns serão entregues equipadas e decoradas, com lazer completo: coworking, academia, minimercado, churrasqueira, salão de festas, piscina adulto e infantil, quadra de esportes, playground, espaço pet e games.',
     mainImage: '/RB2_Esplanada_Fachada_R02.jpg?v=1',
     gallery: [
       '/RB2_Esplanada_Fachada_R02.jpg?v=1',
@@ -128,39 +128,39 @@ export const projectsData: ProjectDetail[] = [
     features: [
       'Coworking',
       'Academia',
-      'Piscina',
-      'Churrasqueira',
-      'Quadra de Esportes',
-      'Elevador',
-      'Salão de Festas',
-      'Playground',
-      'Espaço Gourmet',
       'Minimercado',
+      'Churrasqueira',
+      'Salão de Festas',
+      'Piscina Adulto e Infantil',
+      'Quadra de Esportes',
+      'Playground',
+      'Espaço Pet',
       'Games',
-      'Espaço Pet'
+      'Elevador'
     ],
     highlights: [
       {
-        title: 'Localização Privilegiada',
-        description: 'Próximo a toda infraestrutura da cidade de Jaú'
+        title: 'Entregue Equipado e Decorado',
+        description: 'Todos os ambientes de lazer serão entregues equipados e decorados'
       },
       {
         title: 'Lazer Completo',
-        description: 'Área de lazer com piscina, churrasqueira e espaço gourmet'
-      },
-      {
-        title: 'Ambientes Bem Planejados',
-        description: 'Apartamentos com ambientes bem planejados'
+        description: 'Piscina adulto e infantil, academia, coworking, salão de festas, churrasqueira e mais'
       },
       {
         title: 'Plantas Inteligentes',
-        description: 'Studio, 2 dorms com suíte e 2 dorms com ambientes projetados para facilitar o seu dia'
+        description: 'Studio, 2 Dormitórios e Suíte, com ambientes projetados para facilitar o seu dia a dia'
+      },
+      {
+        title: 'Localização Prática',
+        description: 'Jardim Olímpia, em Jaú/SP — perto de tudo o que você precisa no dia a dia'
       }
     ],
     specifications: [
-      { label: 'Tipos', value: 'Studio, 2 Dorms, 2 Dorms com Suíte' },
+      { label: 'Tipos', value: 'Studio, 2 Dorms e Suíte' },
       { label: 'Vagas', value: '1' },
       { label: 'Lazer', value: 'Completo' },
+      { label: 'Incorporação', value: 'RB2' },
       { label: 'Entrega', value: '2027' }
     ],
     website: 'https://www.esplanadajau.com.br',
