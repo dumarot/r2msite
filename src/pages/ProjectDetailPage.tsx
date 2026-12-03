@@ -7,11 +7,14 @@ import CicloLogo from '../components/CicloLogo';
 import EsplanadaLogo from '../components/EsplanadaLogo';
 import SEO from '../components/SEO';
 import StructuredData from '../components/StructuredData';
+import CampanhaSection from '../components/CampanhaSection';
+import { campanhaDo } from '../data/campanhas';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const project = projectsData.find(p => p.slug === slug);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const campanha = campanhaDo(slug);
 
   if (!project) {
     return (
@@ -103,6 +106,8 @@ export default function ProjectDetailPage() {
           </div>
         </div>
       </div>
+
+      {campanha && <CampanhaSection campanha={campanha} />}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">

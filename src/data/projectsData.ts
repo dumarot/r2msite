@@ -140,7 +140,9 @@ export const projectsData: ProjectDetail[] = [
       'Playground',
       'Espaço Pet',
       'Games',
-      'Elevador'
+      'Elevador',
+      'Minha Casa Minha Vida Premium',
+      'Casa Paulista'
     ],
     highlights: [
       {

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, MapPin, ExternalLink, ArrowRight } from 'lucide-react';
 import VistasLogo from './VistasLogo';
 import CicloLogo from './CicloLogo';
+import { campanhaDo } from '../data/campanhas';
 
 const featuredProjects = [
   {
@@ -78,6 +79,7 @@ export default function FeaturedProjects() {
   };
 
   const currentProject = featuredProjects[currentSlide];
+  const campanha = campanhaDo(currentProject.slug);
 
   return (
     <section
@@ -125,12 +127,23 @@ export default function FeaturedProjects() {
       <div className="relative z-10 h-full flex items-center">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pb-16">
           <div key={currentSlide} className="max-w-2xl">
-            <div className="r2m-fadeup flex items-center gap-3 mb-6" style={{ animationDelay: '100ms' }}>
-              <span className="h-px w-10 bg-emerald-400" />
-              <span className="uppercase tracking-[0.25em] text-xs md:text-sm font-semibold text-emerald-300">
-                {currentProject.status}
-              </span>
-            </div>
+            {campanha ? (
+              <div className="r2m-fadeup flex flex-wrap items-center gap-3 mb-6" style={{ animationDelay: '100ms' }}>
+                <span className="rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-4 py-1.5 text-xs md:text-sm font-extrabold uppercase tracking-widest text-slate-950 shadow-lg shadow-orange-900/40">
+                  {campanha.selo}
+                </span>
+                <span className="text-sm md:text-base font-semibold text-amber-300">
+                  {campanha.titulo} {campanha.subtitulo}
+                </span>
+              </div>
+            ) : (
+              <div className="r2m-fadeup flex items-center gap-3 mb-6" style={{ animationDelay: '100ms' }}>
+                <span className="h-px w-10 bg-emerald-400" />
+                <span className="uppercase tracking-[0.25em] text-xs md:text-sm font-semibold text-emerald-300">
+                  {currentProject.status}
+                </span>
+              </div>
+            )}
 
             <div className="r2m-fadeup" style={{ animationDelay: '200ms' }}>
               {currentProject.id === 2 ? (
@@ -155,6 +168,16 @@ export default function FeaturedProjects() {
               {currentProject.description}
             </p>
 
+{campanha ? (
+              <div className="r2m-fadeup grid grid-cols-2 sm:grid-cols-4 gap-2 md:gap-3 mb-8 max-w-2xl" style={{ animationDelay: '460ms' }}>
+                {campanha.condicoes.slice(0, 4).map((c, index) => (
+                  <div key={index} className="rounded-lg border border-orange-400/60 bg-slate-950/50 backdrop-blur-sm px-3 py-2">
+                    <div className="text-[11px] leading-tight text-slate-300">{c.rotulo}</div>
+                    <div className="text-sm md:text-base font-extrabold text-orange-400 leading-tight whitespace-nowrap">{c.valor}</div>
+                  </div>
+                ))}
+              </div>
+            ) : (
             <ul className="r2m-fadeup flex flex-wrap gap-x-5 gap-y-2 mb-9 text-sm text-slate-200" style={{ animationDelay: '460ms' }}>
               {currentProject.highlights.slice(0, 4).map((highlight, index) => (
                 <li key={index} className="flex items-center gap-2">
@@ -163,18 +186,34 @@ export default function FeaturedProjects() {
                 </li>
               ))}
             </ul>
+            )}
 
             <div className="r2m-fadeup flex flex-wrap gap-3" style={{ animationDelay: '540ms' }}>
+              {campanha && (
+                <a
+                  href={campanha.ctaLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-400 hover:brightness-110 text-slate-950 px-7 py-3.5 rounded-full font-bold transition-all duration-300 shadow-lg shadow-orange-900/40"
+                >
+                  <span>{campanha.ctaTexto}</span>
+                  <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </a>
+              )}
               {currentProject.slug && (
                 <Link
                   to={`/projeto/${currentProject.slug}`}
-                  className="group inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white px-7 py-3.5 rounded-full font-semibold transition-all duration-300 shadow-lg shadow-emerald-900/30"
+                  className={`group inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold transition-all duration-300 ${
+                    campanha
+                      ? 'border border-white/40 hover:border-white hover:bg-white/10 text-white'
+                      : 'bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg shadow-emerald-900/30'
+                  }`}
                 >
                   <span>Conheça o empreendimento</span>
                   <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               )}
-              {currentProject.website && (
+              {currentProject.website && !campanha && (
                 <a
                   href={currentProject.website}
                   target="_blank"
@@ -187,8 +226,24 @@ export default function FeaturedProjects() {
               )}
             </div>
           </div>
+          {campanha && (
+            <p className="r2m-fadeup mt-6 max-w-xl text-[10px] md:text-[11px] leading-snug text-slate-400" style={{ animationDelay: '620ms' }}>
+              {campanha.observacao}
+            </p>
+          )}
         </div>
       </div>
+
+      {campanha && (
+        <div key={`arte-${currentSlide}`} className="hidden xl:block absolute right-[6%] top-1/2 -translate-y-1/2 z-10 w-[min(30vw,440px)]">
+          <img
+            src={campanha.arte}
+            alt={`${campanha.selo} – ${campanha.titulo} ${campanha.subtitulo}`}
+            className="r2m-fadeup w-full rounded-2xl shadow-2xl shadow-black/60 ring-1 ring-white/10"
+            style={{ animationDelay: '300ms' }}
+          />
+        </div>
+      )}
 
       {total > 1 && (
         <>
