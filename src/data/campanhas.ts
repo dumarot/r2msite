@@ -6,6 +6,7 @@ export interface Campanha {
   titulo: string;
   subtitulo: string;
   arte: string;
+  selos: { src: string; alt: string }[];
   condicoes: { rotulo: string; valor: string }[];
   programas: string[];
   ctaTexto: string;
@@ -21,6 +22,11 @@ export const campanhas: Campanha[] = [
     titulo: 'Condições especiais',
     subtitulo: 'de fim de ano',
     arte: '/projects/esplanada_virada_de_chave.webp',
+    selos: [
+      { src: '/selos/virada-de-chave.webp', alt: 'Virada de Chave – Condições especiais de fim de ano' },
+      { src: '/selos/minha-casa-minha-vida.webp', alt: 'Minha Casa Minha Vida Premium' },
+      { src: '/selos/casa-paulista.webp', alt: 'Casa Paulista' }
+    ],
     condicoes: [
       { rotulo: 'Descontos de até', valor: 'R$ 31.580,00*' },
       { rotulo: 'Parcelas a partir de', valor: 'R$ 985,63*' },

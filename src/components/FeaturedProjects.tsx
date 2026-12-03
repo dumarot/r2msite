@@ -128,10 +128,13 @@ export default function FeaturedProjects() {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full pb-16">
           <div key={currentSlide} className="max-w-2xl lg:max-w-3xl">
             {campanha ? (
-              <div className="r2m-fadeup flex flex-wrap items-center gap-3 mb-6" style={{ animationDelay: '100ms' }}>
-                <span className="rounded-full bg-gradient-to-r from-orange-500 to-amber-400 px-4 py-1.5 text-xs md:text-sm font-extrabold uppercase tracking-widest text-slate-950 shadow-lg shadow-orange-900/40">
-                  {campanha.selo}
-                </span>
+              <div className="r2m-fadeup mb-5" style={{ animationDelay: '100ms' }}>
+                <div className="flex items-center gap-2 mb-3 xl:hidden">
+                  <img src={campanha.selos[0].src} alt={campanha.selos[0].alt} className="h-20 md:h-24 w-auto drop-shadow-xl" />
+                  {campanha.selos.slice(1).map((selo) => (
+                    <img key={selo.src} src={selo.src} alt={selo.alt} className="h-12 md:h-14 w-auto drop-shadow-xl" />
+                  ))}
+                </div>
                 <span className="text-sm md:text-base font-semibold text-amber-300">
                   {campanha.titulo} {campanha.subtitulo}
                 </span>
@@ -235,13 +238,24 @@ export default function FeaturedProjects() {
       </div>
 
       {campanha && (
-        <div key={`arte-${currentSlide}`} className="hidden xl:block absolute right-[6%] top-1/2 -translate-y-1/2 z-10 w-[min(30vw,440px)]">
+        <div key={`selos-${currentSlide}`} className="hidden xl:flex absolute right-[7%] top-1/2 -translate-y-1/2 z-10 flex-col items-center">
           <img
-            src={campanha.arte}
-            alt={`${campanha.selo} – ${campanha.titulo} ${campanha.subtitulo}`}
-            className="r2m-fadeup w-full rounded-2xl shadow-2xl shadow-black/60 ring-1 ring-white/10"
-            style={{ animationDelay: '300ms' }}
+            src={campanha.selos[0].src}
+            alt={campanha.selos[0].alt}
+            className="r2m-fadeup w-[min(24vw,360px)] drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)]"
+            style={{ animationDelay: '250ms' }}
           />
+          <div className="flex items-center gap-5 -mt-4">
+            {campanha.selos.slice(1).map((selo, i) => (
+              <img
+                key={selo.src}
+                src={selo.src}
+                alt={selo.alt}
+                className="r2m-fadeup w-[min(9vw,130px)] drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)]"
+                style={{ animationDelay: `${450 + i * 120}ms` }}
+              />
+            ))}
+          </div>
         </div>
       )}
 
