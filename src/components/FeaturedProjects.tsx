@@ -44,7 +44,7 @@ const featuredProjects: FeaturedProject[] = [
     image: 'https://static.wixstatic.com/media/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,usm_0.66_1.00_0.01/028729_46a7487bb5f04ac49b17283ca9e00674~mv2.jpg',
     slug: 'vistas-joanopolis',
     website: 'https://www.vistasjoanopolis.com.br',
-    logo: 'https://static.wixstatic.com/media/028729_2f550e2e9af64330a8d26a15e4c57c78~mv2.png',
+    logo: '/logos/vistas.webp',
     highlights: ['Clube Náutico', 'Heliponto', 'Spa e Wellness', 'Beach Tennis']
   },
   {
@@ -181,7 +181,7 @@ export default function FeaturedProjects() {
 
             <div className="r2m-fadeup" style={{ animationDelay: '200ms' }}>
               {currentProject.id === 2 ? (
-                <VistasLogo className="mb-6" variant="light" />
+                <VistasLogo className="h-20 md:h-28 w-auto mb-6 drop-shadow-lg" variant="light" />
               ) : currentProject.id === 3 ? (
                 <CicloLogo className="h-14 md:h-20 w-auto mb-6 object-contain drop-shadow-lg" variant="light" />
               ) : (

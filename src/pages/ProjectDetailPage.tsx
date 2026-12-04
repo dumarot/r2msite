@@ -79,7 +79,7 @@ export default function ProjectDetailPage() {
                 {project.status}
               </div>
               {project.id === 2 ? (
-                <VistasLogo className="mb-3 md:mb-4 h-16 md:h-auto" variant="light" />
+                <VistasLogo className="h-16 md:h-24 lg:h-28 w-auto mb-3 md:mb-4 drop-shadow-lg" variant="light" />
               ) : project.id === 1 ? (
                 <EsplanadaLogo className="h-16 md:h-24 lg:h-32 w-auto mb-3 md:mb-4 object-contain" variant="light" />
               ) : project.id === 3 ? (
