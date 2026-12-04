@@ -92,7 +92,7 @@ export const projectsData: ProjectDetail[] = [
       { label: 'Status', value: 'Breve Lançamento' }
     ],
     website: 'https://www.vistasjoanopolis.com.br',
-    logo: 'https://static.wixstatic.com/media/028729_2f550e2e9af64330a8d26a15e4c57c78~mv2.png'
+    logo: '/logos/vistas.webp'
   },
   {
     id: 1,
